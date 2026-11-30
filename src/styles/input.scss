@@ -653,6 +653,18 @@ h2 {
 /* My Work placeholders (components/page-layer.njk without url/image) */
 .page-layer--placeholder {
   cursor: default;
+
+  /* centre the cover and its line of text across the sheet */
+  .more {
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+
+  .construction-cover {
+    max-width: 26rem;
+    margin-inline: auto;
+  }
 }
 
 .construction-cover {
@@ -1626,5 +1638,95 @@ h2 {
 
   .inner-page-image {
     transform: translateY(-20%) rotate(0.5deg);
+  }
+}
+
+/* Case study cover: a photo print stuck on the page, white border + soft shadow */
+.case-cover {
+  padding: 6px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 6px 16px rgba(0, 0, 0, 0.08);
+
+  @media (min-width: 768px) {
+    padding: 10px;
+  }
+}
+
+/* "About this project" post-it stuck on the case cover */
+.case-hero {
+  position: relative;
+  margin-bottom: 3rem;
+
+  @media (min-width: 1024px) {
+    margin-bottom: 5rem;
+  }
+}
+
+.case-note {
+  position: relative;
+  width: min(100%, 17rem);
+  margin: -2rem 0.5rem 0 auto;
+  padding: 0.625rem 1.25rem 0.75rem;
+  color: #1e1e1e;
+  transform: rotate(4deg);
+
+  /* the rotation makes the note its own stacking context, so the paper
+     sits on ::after above the shadow (::before) instead of under it */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #fdffc0;
+  }
+
+  /* same paper shadow as the other post-its */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -9%;
+    z-index: -1;
+    background: url("/assets/images/post-it-shadow.webp") bottom center / 100% 100% no-repeat;
+    mix-blend-mode: multiply;
+    opacity: 0.25;
+  }
+
+  @media (min-width: 1024px) {
+    position: absolute;
+    right: -4rem;
+    bottom: -4rem;
+    margin: 0;
+  }
+
+  .case-note-title {
+    margin: 0 0 0.75rem;
+    font-family: degular, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    list-style: disc;
+    font-family: "Gochi Hand", cursive;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  strong {
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
   }
 }

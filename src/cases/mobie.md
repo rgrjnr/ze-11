@@ -6,6 +6,10 @@ excerpt: This project focused on improving the Mobi.E website's user experience 
 image: /assets/cases/mobie/og.png
 logo: /assets/cases/mobie/logo.webp
 company: Mobi.E
+role: UX/UI Designer
+duration: "Jan 2025 – Feb 2025 (1 month)"
+methods: ["Desk and user research", "Heuristic evaluation", "Questionnaires", "Site map", "Persona", "Wireframing", "Prototyping"]
+tools: ["Figma", "FigJam", "Slack", "Google Forms"]
 ---
 
 {% from "components/note.njk" import note %}

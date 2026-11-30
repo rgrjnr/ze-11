@@ -6,6 +6,10 @@ excerpt: Redesigned the digital experience for the Museu Nacional de Arte Antiga
 image: /assets/cases/mnaa/og.png
 logo: /assets/cases/mnaa/logo.webp
 company: MNAA
+role: UX/UI Designer
+duration: "Sep 2024 – Oct 2024 (1 month)"
+methods: ["Heuristic evaluation", "Desk research", "Competitive analysis", "Wireframing", "Prototyping", "UX and UI design"]
+tools: ["Figma", "FigJam", "Slack"]
 ---
 
 {% from "components/note.njk" import note %}

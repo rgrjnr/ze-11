@@ -51,21 +51,23 @@
                 <div class="progress-bar h-1 bg-blue-600 origin-left"></div>
             </div>
             <div id="smooth-content">
-                <header class="container">
-                    <nav class="flex justify-between items-center">
-                        <a href="/" class="text-xl font-bold flex items-center gap-2">
-                            {% include "src/assets/images/logo-home.svg" %}
-                            {{ site.title or "11ty Site" }}
-                        </a>
-                        <div class="flex items-center space-x-4 hidden md:flex">
-                            <a href="/" class="text-gray-600 hover:text-blue-600">Home</a>
-                            <a href="/cases/" class="text-gray-600 hover:text-blue-600">Cases</a>
-                        </div>
-                    </nav>
-                </header>
+                {% include "components/site-header.njk" %}
                 <main class="container">
                     <h1 class="sm:text-4xl text-2xl font-bold text-center sm:my-24 my-8" data-line-split style="text-wrap: balance;">{{ title }}</h1>
-                    <img src="{{ image }}" alt="{{ title }}" class="w-full h-auto  rounded-lg">
+                    <div class="case-hero">
+                        <img src="{{ image }}" alt="{{ title }}" class="case-cover w-full h-auto">
+                        {% if role %}
+                        <aside class="case-note" aria-label="About this project">
+                            <p class="case-note-title">About this project:</p>
+                            <ul>
+                                <li><strong>Role:</strong> {{ role }}</li>
+                                <li><strong>When:</strong> {{ duration }}</li>
+                                <li><strong>Methods:</strong> {{ methods | join(", ") }}</li>
+                                <li><strong>Tools:</strong> {{ tools | join(", ") }}</li>
+                            </ul>
+                        </aside>
+                        {% endif %}
+                    </div>
                     <div class="content">
                         {{ content | safe }}
                     </div>

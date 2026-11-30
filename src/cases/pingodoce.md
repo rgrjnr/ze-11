@@ -6,6 +6,10 @@ excerpt: The challenge was to help reduce food waste through a new app feature. 
 image: /assets/cases/pingodoce/og.png
 logo: /assets/cases/pingodoce/logo.webp
 company: Pingo Doce
+role: UX/UI Designer
+duration: "Oct 2024 – Nov 2024 (1 month)"
+methods: ["UX/UI design", "Competitive analysis", "Task flow", "Questionnaires", "Desk research", "Wireframing", "Prototyping"]
+tools: ["Figma", "FigJam", "Slack", "Google Forms"]
 ---
 
 {% from "components/note.njk" import note %}

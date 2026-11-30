@@ -6,6 +6,10 @@ excerpt: This project focused on improving the account management experience wit
 image: /assets/cases/revolut/og.png
 logo: /assets/cases/revolut/logo.webp
 company: Revolut
+role: UX/UI Designer
+duration: "Nov 2024 – Jan 2025 (2 months)"
+methods: ["Usability testing", "Interviews", "Desk research", "Wireframing", "Prototyping"]
+tools: ["Figma", "FigJam", "Slack", "Excel"]
 ---
 
 {% from "components/note.njk" import note %}
