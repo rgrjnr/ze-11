@@ -1403,9 +1403,8 @@ h2 {
   }
 }
 
-/* "What I can do to help YOU!" (Figma redesign): a row of post-its with a
-   stick figure, a dashed path running across them and a paper plane.
-   The path only shows when all six post-its sit on one row (1280px+). */
+/* "What I can do to help YOU!" (Figma redesign): post-its on a cutting
+   mat. They can be picked up and moved around it (src/ts/notes.ts). */
 .help {
   --ink: #1e1e1e;
   --display: degular-variable, degular, sans-serif;
@@ -1478,49 +1477,122 @@ h2 {
 
 .help-board {
   /* every post-it is the same square; only the number of columns changes */
-  --note-size: 11.25rem; /* 180px: six fit in one row from 1200px, 14px body text */
+  --note-size: 11.25rem; /* 180px, 14px body text */
+  --cell: 2.5rem;
 
   position: relative;
-  margin-top: 4rem;
+  isolation: isolate; /* picked-up notes stack within the mat only */
+  max-width: 60rem;
+  margin: 3rem auto 0;
+  padding: 4.5rem 1.5rem 5rem 2.5rem;
 
-  /* one row: the board hugs the six notes so the dashed path (sized in %
-     of the board) keeps lining up with them */
-  @media (min-width: 1200px) {
-    width: fit-content;
-    margin-inline: auto;
+  @media (max-width: 479px) {
+    margin-top: 2rem;
+    margin-inline: -4px;
+    --tilt-scale: 0.5;
+    padding: 2.25rem 4px 5.5rem;
+  }
+
+  @media (min-width: 768px) {
+    padding: 5rem 3rem 5.5rem 4rem;
+  }
+}
+
+.help-mat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 2px solid #b3c4b9;
+  border-radius: 1.25rem;
+  background: #d5e0d9;
+  box-shadow:
+    0 3px 0 #b3c4b9,
+    0 14px 30px rgba(30, 50, 40, 0.1);
+  transform: rotate(-0.5deg);
+}
+
+.help-mat-grid {
+  position: absolute;
+  inset: 1.25rem 1.25rem 1.25rem 2rem;
+
+  @media (max-width: 479px) {
+    inset: 0.75rem;
+  }
+
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 0.5rem;
+  /* heavier line every four cells, light line every cell */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.55) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 2px, transparent 2px),
+    linear-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+  background-size:
+    calc(4 * var(--cell)) calc(4 * var(--cell)),
+    calc(4 * var(--cell)) calc(4 * var(--cell)),
+    var(--cell) var(--cell),
+    var(--cell) var(--cell);
+}
+
+.help-mat-ruler {
+  position: absolute;
+  inset: 1.25rem auto 1.25rem 0;
+  width: 2rem;
+  overflow: hidden;
+  font-size: 0.6875rem;
+  line-height: var(--cell);
+  text-align: center;
+  color: #6f8779;
+
+  /* no room next to the notes */
+  @media (max-width: 479px) {
+    display: none;
+  }
+
+  li {
+    height: var(--cell);
   }
 }
 
 .help-notes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, var(--note-size));
-  justify-content: center;
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, var(--note-size));
+  justify-content: space-evenly;
+  gap: 2.5rem 1.5rem;
 
-  @media (min-width: 1200px) {
-    grid-template-columns: repeat(6, var(--note-size));
-    gap: 0.75rem;
+  /* phones: two staggered columns. The notes overlap by about their
+     padding where they don't fit, so the text stays clear. */
+  @media (max-width: 479px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem 0;
+
+    /* a crisper shadow tells overlapping sheets apart */
+    .help-note {
+      filter: drop-shadow(0 1px 2px rgba(40, 50, 30, 0.28));
+    }
+
+    .help-note:nth-child(even) {
+      justify-self: end;
+      top: 1.75rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, var(--note-size));
+    row-gap: 4rem;
   }
 }
 
 .note.help-note {
   position: relative;
-
-  /* Notes whose text reaches the dashed path cover it. The z-index makes
-     the note its own stacking context, so the shadow (::before, z -1)
-     would land on the paper; the paper moves to ::after to sit above it. */
-  &.help-note-front {
-    z-index: 2;
-    background: none;
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: #fdffc0;
-    }
-  }
+  z-index: 1;
+  transform: translate(var(--x, 0px), var(--y, 0px)) rotate(calc(var(--tilt, 0deg) * var(--tilt-scale, 1)));
+  transition: transform 0.2s ease-out;
+  background: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 
   /* fixed square on every screen; body text never below 14px */
   width: var(--note-size);
@@ -1536,6 +1608,92 @@ h2 {
   .help-note-title {
     font-size: 1.25rem;
   }
+
+  &:nth-child(1) { --tilt: -1.5deg; }
+  &:nth-child(2) { --tilt: 2deg; }
+  &:nth-child(3) { --tilt: -2deg; }
+  &:nth-child(4) { --tilt: 1.5deg; }
+  &:nth-child(5) { --tilt: -1deg; }
+  &:nth-child(6) { --tilt: 2.5deg; }
+
+  /* The note is its own stacking context, so the paper sits on ::after,
+     above the shadow (::before). src/ts/peel.ts cuts its curling corner. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #fdffc0;
+    clip-path: var(--paper, none);
+  }
+
+  &::before {
+    transition: opacity 0.2s;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1e1e1e;
+    outline-offset: 4px;
+  }
+
+  &.is-dragging {
+    cursor: grabbing;
+    transition: none;
+    transform: translate(var(--x, 0px), var(--y, 0px)) rotate(calc(var(--tilt, 0deg) * var(--tilt-scale, 1))) scale(1.05);
+
+    &::before {
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &.is-dragging {
+      transition: none;
+    }
+  }
+}
+
+/* underside of the curling corner, drawn by src/ts/peel.ts */
+.help-note-peel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(-2px -1px 2px rgba(60, 60, 0, 0.2));
+}
+
+.help-hint {
+  position: absolute;
+  right: 2.25rem;
+  bottom: 1.75rem;
+
+  @media (max-width: 479px) {
+    right: 1.5rem;
+    bottom: 1.375rem;
+  }
+
+  font-family: "Gochi Hand", cursive;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #4b6155;
+  transform: rotate(-2deg);
+
+  .help-hint-touch {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .help-hint-mouse {
+      display: none;
+    }
+
+    .help-hint-touch {
+      display: inline;
+    }
+  }
 }
 
 .help-note-title {
@@ -1545,40 +1703,6 @@ h2 {
   font-weight: 700;
   line-height: 1.4;
 }
-
-.help-walker {
-  position: absolute;
-  top: calc(-3.25rem + 10px);
-  left: -0.25rem;
-  width: 30px;
-  height: auto;
-}
-
-.help-path {
-  display: none;
-  position: absolute;
-  z-index: 1; /* over the short notes; .help-note-front sits above it */
-  /* viewBox maps the Figma frame: post-its span x 72–1262, y 220–402 */
-  left: calc(-42 / 1190 * 100%);
-  width: calc(1270 / 1190 * 100%);
-  top: calc(-80 / 182 * 100%);
-  height: calc(320 / 182 * 100%);
-  max-width: none; /* Tailwind preflight caps svg at 100% */
-  pointer-events: none;
-
-  @media (min-width: 1200px) {
-    display: block;
-  }
-}
-
-.help-path-line {
-  stroke: #262626;
-  stroke-width: 3;
-  stroke-dasharray: 14 10;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
 
 /* Footer CTA: "Let's work together" and "Click here" in Gochi Hand
    (replace the old drawn lettering). */

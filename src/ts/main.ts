@@ -1,6 +1,7 @@
 // Main TypeScript file for the 11ty site
 import posthog from "posthog-js";
 import { initAnimations } from "./animation";
+import { initNotes } from "./notes";
 
 interface SiteConfig {
   theme: "light" | "dark";
@@ -105,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAnimations();
 
   watchTitleWrap();
+  initNotes();
 
   posthog.init("phc_EURtqaH02FjTJsJHvksqGPoehMzE978qjkh7PDcQnt6", {
     api_host: "https://eu.i.posthog.com",
