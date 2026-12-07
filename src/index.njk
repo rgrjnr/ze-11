@@ -196,14 +196,14 @@ description: Welcome to our 11ty site with Tailwind CSS, TypeScript, and SCSS
     <div class="text-center text-2xl font-bold mb-5 md:mt-24 mt-8">
         Find me on
     </div>
-    <div class="relative mx-auto w-fit flex gap-8 md:gap-14">
+    <div class="social-links relative mx-auto w-fit flex gap-8 md:gap-14">
         <svg
             width="25"
             height="26"
             viewBox="0 0 25 26"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            class="absolute left-[105%] bottom-[100%]">
+            class="social-links-strikes absolute left-[105%] bottom-[100%]">
             <path
                 d="M2 11.6507C5.5249 6.5 5.5249 7 8.5249 2"
                 stroke="#262626"
@@ -233,8 +233,14 @@ description: Welcome to our 11ty site with Tailwind CSS, TypeScript, and SCSS
                 <path d="M68 38 L80 47 L67 55" class="stroke-sm"/>
             </svg>
         </span>
-        <a href="https://www.behance.net/josferreira36" target="_blank">
-            <svg width="50" height="48" viewBox="0 0 50 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <a href="https://www.behance.net/josferreira36" target="_blank" class="social-link">
+            {# hidden behind the icon until hover #}
+            <svg width="25" height="26" viewBox="0 0 25 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="social-link-strikes" aria-hidden="true">
+                <path d="M2 11.6507C5.5249 6.5 5.5249 7 8.5249 2" class="stroke"/>
+                <path d="M6.9436 17.2807C12.1516 13.2206 11.9607 13.7945 17.3869 10.8086" class="stroke"/>
+                <path d="M9.98682 23.7107C14.5249 23.7107 14.0249 23.5 22.5252 23.5" class="stroke"/>
+            </svg>
+            <svg class="social-link-face" width="50" height="48" viewBox="0 0 50 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M13.2673 2.51107C1.04832 0.591072 3.01632 8.56111 2.22532 22.8011C1.09632 43.1211 4.49129 44.4812 6.17729
                         45.1612C9.84929 46.6312 34.2793 45.5711 40.9343 45.5711C43.6513 45.5711 46.6253 40.101 46.6583 38.481C47.2893 7.58105
@@ -253,8 +259,8 @@ description: Welcome to our 11ty site with Tailwind CSS, TypeScript, and SCSS
                 <path d="M27.4314 14.8604C30.4394 14.7604 35.5904 14.5202 36.3004 14.4902" class="stroke"/>
             </svg>
         </a>
-        <a href="https://www.linkedin.com/in/jose-paulo-casanova/" target="_blank" rel="noopener noreferrer">
-            <svg width="47" height="48" viewBox="0 0 47 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <a href="https://www.linkedin.com/in/jose-paulo-casanova/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg class="social-link-face" width="47" height="48" viewBox="0 0 47 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path
                     d="M22.8534 3.46208C23.1953 3.22331 6.13272 1.26558 3.49383 3.90161C0.62571 6.76686 3.18437 21.7138 2.13856
                         38.4469C1.7231 45.0943 4.45463 44.034 11.08 44.5402C37.0192 46.5364 40.2282 44.6166 42.3762 43.3273C46.0533 41.121
